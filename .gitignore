@@ -1,0 +1,5 @@
+﻿__pycache__/
+*.pyc
+未翻译文本.txt
+_*.txt
+_*.png
