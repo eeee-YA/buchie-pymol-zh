@@ -40,6 +40,7 @@ PACK = {}
 DICT = {}          # english -> chinese
 REV = {}           # chinese -> english (for un-translating)
 PATTERNS = []      # [(fragment, chinese)] for long rich-text paragraphs
+REGEXES = []       # [(compiled_pattern, replacement)] for parametric labels
 MSG = {}
 _timer = None
 _applied = []      # [(widget, kind, original_text), ...]
@@ -64,7 +65,7 @@ def _here():
 
 def load_pack():
     """Read zh_pack.json (UTF-8). Returns True on success."""
-    global PACK, DICT, REV, MSG, PATTERNS
+    global PACK, DICT, REV, MSG, PATTERNS, REGEXES
     path = os.path.join(_here(), 'zh_pack.json')
     if not os.path.isfile(path):
         print('[pymol-zh] zh_pack.json not found next to pymol_zh.py')
@@ -78,7 +79,7 @@ def load_pack():
         return False
     PACK = pack
     DICT = {}
-    for section in ('ui', 'ui2'):
+    for section in ('ui', 'ui2', 'ui3', 'ui4'):
         for en, zh in (pack.get(section) or {}).items():
             if en and zh:
                 DICT[en] = zh
@@ -93,6 +94,16 @@ def load_pack():
             PATTERNS.append((item[0], item[1]))
         except Exception:
             pass
+    REGEXES = []
+    try:
+        import re as _re
+        for item in (pack.get('ui_regex') or []):
+            try:
+                REGEXES.append((_re.compile(item[0]), item[1]))
+            except Exception:
+                pass
+    except Exception:
+        pass
     return True
 
 
@@ -150,6 +161,13 @@ def translate_text(text):
         return None
     zh = DICT.get(key)
     if zh is None:
+        # parametric labels such as "30 deg. over 2 sec."
+        for rx, rep in REGEXES:
+            if rx.fullmatch(key):
+                try:
+                    return lead + amp + rx.sub(rep, key) + suffix
+                except Exception:
+                    break
         # long rich-text paragraphs are matched by a distinctive fragment
         for marker, replacement in PATTERNS:
             if marker in text:
@@ -297,6 +315,76 @@ def apply_widget(w):
     return n
 
 
+def translate_menu_tree(menu, depth=0):
+    """Translate a menu, its actions and nested submenus right now.
+
+    PyMOL builds several menus (Movie, Wizard, ...) only when they are about
+    to be shown, so the 1.2 s timer is too slow: the user opens and closes the
+    menu before the next tick. This is called from the event filter instead.
+    """
+    if menu is None or depth > 4:
+        return 0
+    n = 0
+    try:
+        title = menu.title()
+    except Exception:
+        title = None
+    zh = translate_text(title)
+    if zh and zh != title and _safe_set(menu, 'title', title, zh):
+        n += 1
+    n += apply_actions(menu)
+    try:
+        actions = menu.actions()
+    except Exception:
+        return n
+    for act in actions:
+        try:
+            sub = act.menu()
+        except Exception:
+            sub = None
+        if sub is not None:
+            n += translate_menu_tree(sub, depth + 1)
+    return n
+
+
+def _make_event_filter(QtCore):
+    """Event filter: translate menus the moment they are shown."""
+    class _MenuFilter(QtCore.QObject):
+        def eventFilter(self, obj, event):
+            try:
+                etype = event.type()
+                if etype in (QtCore.QEvent.Show, QtCore.QEvent.Polish):
+                    from pymol.Qt import QtWidgets
+                    if isinstance(obj, QtWidgets.QMenu):
+                        translate_menu_tree(obj)
+                    elif isinstance(obj, QtWidgets.QDialog):
+                        apply_widget(obj)
+                        scan_widgets()
+            except Exception:
+                pass
+            return False
+
+    return _MenuFilter()
+
+
+def install_event_filter():
+    """Install the show-time menu translator (idempotent)."""
+    global _event_filter
+    if _event_filter is not None:
+        return True
+    try:
+        QtWidgets, QtCore = _qt()
+        app = QtWidgets.QApplication.instance()
+        if app is None:
+            return False
+        flt = _make_event_filter(QtCore)
+        app.installEventFilter(flt)
+        _event_filter = flt
+        return True
+    except Exception:
+        return False
+
+
 def apply_actions(container):
     """Translate the QActions owned by a menu / menubar / toolbar.
 
@@ -380,6 +468,7 @@ def _install_qt_translator():
 # --------------------------------------------------------------------------
 
 _keep = []          # keep cross-thread runner objects alive
+_event_filter = None
 _retry_left = [20]  # bounded retries while waiting for the QApplication
 
 
@@ -500,6 +589,7 @@ def _do_install_gui():
     _install_qt_translator()
     scan_widgets()
     _add_menu()
+    install_event_filter()
     if _timer is None:
         try:
             timer = QtCore.QTimer(app)

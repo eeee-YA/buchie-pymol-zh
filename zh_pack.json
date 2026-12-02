@@ -1,17 +1,16 @@
 {
   "meta": {
     "name": "不吃鹅汉化",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "author": "不吃鹅",
-    "note": "所有中文文本集中在此文件，脚本本体保持纯 ASCII，避免中文 Windows 编码问题。",
+    "note": "所有中文文本集中在此文件，脚本本体保持纯 ASCII，避免中文 Windows 编码问题。ui/ui2/ui3/ui4 为精确词条，ui_patterns 匹配长段落，ui_regex 处理参数化标签。",
     "dump_name": "未翻译文本.txt"
   },
-
   "messages": {
     "prefix": "不吃鹅汉化",
     "need_args": "参数不足，用法：",
-    "banner": "不吃鹅汉化 已加载 ✓ 中文命令 {n} 条，界面汉化{g}。输入 中文帮助 或 zhhelp 查看全部命令。",
-    "banner_ascii": "BuChiE Chinese Pack v1.1 loaded: {n} Chinese commands registered. Chinese GUI: {g}. Use the BUCHIE menu for help.",
+    "banner": "不吃鹅汉化 v1.2 已加载 ✓ 中文命令 {n} 条，界面汉化{g}。输入 中文帮助 或 zhhelp 查看全部命令。",
+    "banner_ascii": "BuChiE Chinese Pack v1.2 loaded: {n} Chinese commands registered. Chinese GUI: {g}. Use the BUCHIE menu for help.",
     "menu_title": "不吃鹅汉化",
     "menu_help": "中文命令帮助",
     "menu_dump": "导出未翻译文本",
@@ -26,7 +25,6 @@
     "help_tail": "提示：菜单/按钮是运行时打补丁的方式汉化的，极少数字符串若仍是英文，运行 导出未翻译 后把文件发给我即可补全。",
     "help_body": "不吃鹅汉化 · 常用中文命令\n  载入 文件 [对象]      载入结构（pdb/mol2/sdf…）\n  取回 编号            从 PDB 联网下载，如：取回 1abc\n  保存 文件            保存结构\n  出图 图片名.png      光线追踪出图（300dpi）\n  白底 / 黑底          切换背景色\n  卡通 / 棍状 / 球体    显示方式（可加对象名）\n  上色 颜色 [对象]     如：上色 red\n  按链上色 [对象]      每条链一种颜色\n  透明 0.5 [对象]      设置透明度\n  居中 / 定向          视角\n  测距 选择1 选择2     测量距离\n  对齐 / 叠合 对象1 对象2\n  撤销 / 重做 / 清空\n  中文帮助  zhhelp     本列表\n  汉化开关             中文界面开/关\n  导出未翻译           导出仍是英文的界面文本"
   },
-
   "ui": {
     "File": "文件",
     "Edit": "编辑",
@@ -39,7 +37,6 @@
     "Wizard": "向导",
     "Plugin": "插件",
     "Help": "帮助",
-
     "Open": "打开",
     "Open...": "打开…",
     "Save": "保存",
@@ -58,7 +55,6 @@
     "Reinitialize": "重新初始化",
     "Quit": "退出",
     "Close": "关闭",
-
     "Undo": "撤销",
     "Redo": "重做",
     "Cut": "剪切",
@@ -69,7 +65,6 @@
     "Select": "选择",
     "Preferences": "首选项",
     "Builder": "构建器",
-
     "Background": "背景",
     "Colors": "颜色",
     "Color": "颜色",
@@ -86,7 +81,6 @@
     "Ray": "光线追踪",
     "Ray Trace": "光线追踪",
     "Draw": "绘制",
-
     "Label": "标签",
     "Cartoon": "卡通",
     "Surface": "表面",
@@ -102,12 +96,10 @@
     "Size": "尺寸",
     "Transparency": "透明度",
     "Auto Zoom": "自动缩放",
-
     "Selection Mode": "选择模式",
     "Viewing Mode": "视图模式",
     "Editing Mode": "编辑模式",
     "Single Click": "单击",
-
     "Measurement": "测量",
     "Measurements": "测量",
     "Mutagenesis": "突变",
@@ -118,13 +110,11 @@
     "Demo": "演示",
     "Roving": "漫游",
     "Charge": "电荷",
-
     "About PyMOL": "关于 PyMOL",
     "Documentation": "文档",
     "PyMOL Wiki": "PyMOL 维基",
     "Report a Bug": "报告问题",
     "Update...": "检查更新…",
-
     "OK": "确定",
     "Cancel": "取消",
     "Apply": "应用",
@@ -168,7 +158,6 @@
     "Distances": "距离",
     "Angles": "角度",
     "Dihedrals": "二面角",
-
     "red": "红",
     "green": "绿",
     "blue": "蓝",
@@ -196,7 +185,6 @@
     "gold": "金",
     "silver": "银"
   },
-
   "ui2": {
     "Undo Enabled": "启用撤销",
     "Clear Undo History": "清空撤销历史",
@@ -632,7 +620,6 @@
     "Editing": "编辑中",
     "Viewing": "视图中"
   },
-
   "ui_patterns": [
     [
       "You are running an official PyMOL build",
@@ -645,42 +632,630 @@
     [
       "You may evaluate PyMOL for a period of 30 days",
       "你可以试用 PyMOL 30 天。试用期结束后，图形窗口会显示 “No License File” 提示，并且变形（morphing）功能将被禁用。"
+    ],
+    [
+      "Show Summary Table",
+      "显示汇总表"
+    ],
+    [
+      "Hide Summary Table",
+      "隐藏汇总表"
+    ],
+    [
+      "Rules for Current Preset",
+      "当前预设的规则："
     ]
   ],
-
   "commands": [
-    {"zh": "载入", "min": 1, "py": "cmd.load($1)", "usg": "载入 文件"},
-    {"zh": "载入为", "min": 2, "py": "cmd.load($1, $2)", "usg": "载入为 文件 对象名"},
-    {"zh": "取回", "min": 1, "py": "cmd.fetch($1)", "usg": "取回 1abc"},
-    {"zh": "保存", "min": 1, "py": "cmd.save($1)", "usg": "保存 文件"},
-    {"zh": "保存会话", "min": 1, "py": "cmd.save($1)", "usg": "保存会话 文件.pse"},
-    {"zh": "载入会话", "min": 1, "py": "cmd.load($1)", "usg": "载入会话 文件.pse"},
-    {"zh": "出图", "min": 1, "py": "cmd.png($1, dpi=300, ray=1)", "usg": "出图 图片.png"},
-    {"zh": "白底", "py": "cmd.bg_color('white')", "usg": "白底"},
-    {"zh": "黑底", "py": "cmd.bg_color('black')", "usg": "黑底"},
-    {"zh": "卡通", "min": 0, "py": "cmd.show('cartoon', $1)", "defaults": {"1": "'all'"}, "usg": "卡通 [对象]"},
-    {"zh": "棍状", "min": 0, "py": "cmd.show('sticks', $1)", "defaults": {"1": "'all'"}, "usg": "棍状 [对象]"},
-    {"zh": "球体", "min": 0, "py": "cmd.show('spheres', $1)", "defaults": {"1": "'all'"}, "usg": "球体 [对象]"},
-    {"zh": "线框", "min": 0, "py": "cmd.show('lines', $1)", "defaults": {"1": "'all'"}, "usg": "线框 [对象]"},
-    {"zh": "表面", "min": 0, "py": "cmd.show('surface', $1)", "defaults": {"1": "'all'"}, "usg": "表面 [对象]"},
-    {"zh": "全部显示", "py": "cmd.show('all')", "usg": "全部显示"},
-    {"zh": "全部隐藏", "py": "cmd.hide('everything')", "usg": "全部隐藏"},
-    {"zh": "按链上色", "min": 0, "py": "util.cbc($1)", "defaults": {"1": "'all'"}, "usg": "按链上色 [对象]"},
-    {"zh": "按元素上色", "py": "util.cbac()", "usg": "按元素上色"},
-    {"zh": "上色", "min": 1, "split": "first", "py": "cmd.color($1, $2)", "defaults": {"2": "'all'"}, "usg": "上色 颜色 [对象]"},
-    {"zh": "透明", "min": 1, "split": "first", "py": "cmd.set('transparency', $1, $2)", "defaults": {"2": "'all'"}, "usg": "透明 0.5 [对象]"},
-    {"zh": "居中", "py": "cmd.zoom('all')", "usg": "居中"},
-    {"zh": "定向", "py": "cmd.orient('all')", "usg": "定向"},
-    {"zh": "删除", "min": 1, "py": "cmd.delete($1)", "usg": "删除 对象名"},
-    {"zh": "清空", "py": "cmd.delete('all')", "usg": "清空"},
-    {"zh": "测距", "min": 2, "py": "cmd.distance('auto', $1, $2)", "usg": "测距 选择1 选择2"},
-    {"zh": "对齐", "min": 2, "py": "cmd.align($1, $2)", "usg": "对齐 移动对象 目标对象"},
-    {"zh": "叠合", "min": 2, "py": "cmd.super($1, $2)", "usg": "叠合 移动对象 目标对象"},
-    {"zh": "撤销", "py": "cmd.undo()", "usg": "撤销"},
-    {"zh": "重做", "py": "cmd.redo()", "usg": "重做"},
-    {"zh": "标签", "min": 2, "py": "cmd.label($1, $2)", "usg": "标签 选择 内容"},
-    {"zh": "中文帮助", "py": "print(_msg('help_body', ''))", "usg": "中文帮助"},
-    {"zh": "汉化开关", "py": "_toggle()", "usg": "汉化开关"},
-    {"zh": "导出未翻译", "min": 0, "py": "_dump($1)", "defaults": {"1": "None"}, "usg": "导出未翻译 [文件路径]"}
+    {
+      "zh": "载入",
+      "min": 1,
+      "py": "cmd.load($1)",
+      "usg": "载入 文件"
+    },
+    {
+      "zh": "载入为",
+      "min": 2,
+      "py": "cmd.load($1, $2)",
+      "usg": "载入为 文件 对象名"
+    },
+    {
+      "zh": "取回",
+      "min": 1,
+      "py": "cmd.fetch($1)",
+      "usg": "取回 1abc"
+    },
+    {
+      "zh": "保存",
+      "min": 1,
+      "py": "cmd.save($1)",
+      "usg": "保存 文件"
+    },
+    {
+      "zh": "保存会话",
+      "min": 1,
+      "py": "cmd.save($1)",
+      "usg": "保存会话 文件.pse"
+    },
+    {
+      "zh": "载入会话",
+      "min": 1,
+      "py": "cmd.load($1)",
+      "usg": "载入会话 文件.pse"
+    },
+    {
+      "zh": "出图",
+      "min": 1,
+      "py": "cmd.png($1, dpi=300, ray=1)",
+      "usg": "出图 图片.png"
+    },
+    {
+      "zh": "白底",
+      "py": "cmd.bg_color('white')",
+      "usg": "白底"
+    },
+    {
+      "zh": "黑底",
+      "py": "cmd.bg_color('black')",
+      "usg": "黑底"
+    },
+    {
+      "zh": "卡通",
+      "min": 0,
+      "py": "cmd.show('cartoon', $1)",
+      "defaults": {
+        "1": "'all'"
+      },
+      "usg": "卡通 [对象]"
+    },
+    {
+      "zh": "棍状",
+      "min": 0,
+      "py": "cmd.show('sticks', $1)",
+      "defaults": {
+        "1": "'all'"
+      },
+      "usg": "棍状 [对象]"
+    },
+    {
+      "zh": "球体",
+      "min": 0,
+      "py": "cmd.show('spheres', $1)",
+      "defaults": {
+        "1": "'all'"
+      },
+      "usg": "球体 [对象]"
+    },
+    {
+      "zh": "线框",
+      "min": 0,
+      "py": "cmd.show('lines', $1)",
+      "defaults": {
+        "1": "'all'"
+      },
+      "usg": "线框 [对象]"
+    },
+    {
+      "zh": "表面",
+      "min": 0,
+      "py": "cmd.show('surface', $1)",
+      "defaults": {
+        "1": "'all'"
+      },
+      "usg": "表面 [对象]"
+    },
+    {
+      "zh": "全部显示",
+      "py": "cmd.show('all')",
+      "usg": "全部显示"
+    },
+    {
+      "zh": "全部隐藏",
+      "py": "cmd.hide('everything')",
+      "usg": "全部隐藏"
+    },
+    {
+      "zh": "按链上色",
+      "min": 0,
+      "py": "util.cbc($1)",
+      "defaults": {
+        "1": "'all'"
+      },
+      "usg": "按链上色 [对象]"
+    },
+    {
+      "zh": "按元素上色",
+      "py": "util.cbac()",
+      "usg": "按元素上色"
+    },
+    {
+      "zh": "上色",
+      "min": 1,
+      "split": "first",
+      "py": "cmd.color($1, $2)",
+      "defaults": {
+        "2": "'all'"
+      },
+      "usg": "上色 颜色 [对象]"
+    },
+    {
+      "zh": "透明",
+      "min": 1,
+      "split": "first",
+      "py": "cmd.set('transparency', $1, $2)",
+      "defaults": {
+        "2": "'all'"
+      },
+      "usg": "透明 0.5 [对象]"
+    },
+    {
+      "zh": "居中",
+      "py": "cmd.zoom('all')",
+      "usg": "居中"
+    },
+    {
+      "zh": "定向",
+      "py": "cmd.orient('all')",
+      "usg": "定向"
+    },
+    {
+      "zh": "删除",
+      "min": 1,
+      "py": "cmd.delete($1)",
+      "usg": "删除 对象名"
+    },
+    {
+      "zh": "清空",
+      "py": "cmd.delete('all')",
+      "usg": "清空"
+    },
+    {
+      "zh": "测距",
+      "min": 2,
+      "py": "cmd.distance('auto', $1, $2)",
+      "usg": "测距 选择1 选择2"
+    },
+    {
+      "zh": "对齐",
+      "min": 2,
+      "py": "cmd.align($1, $2)",
+      "usg": "对齐 移动对象 目标对象"
+    },
+    {
+      "zh": "叠合",
+      "min": 2,
+      "py": "cmd.super($1, $2)",
+      "usg": "叠合 移动对象 目标对象"
+    },
+    {
+      "zh": "撤销",
+      "py": "cmd.undo()",
+      "usg": "撤销"
+    },
+    {
+      "zh": "重做",
+      "py": "cmd.redo()",
+      "usg": "重做"
+    },
+    {
+      "zh": "标签",
+      "min": 2,
+      "py": "cmd.label($1, $2)",
+      "usg": "标签 选择 内容"
+    },
+    {
+      "zh": "中文帮助",
+      "py": "print(_msg('help_body', ''))",
+      "usg": "中文帮助"
+    },
+    {
+      "zh": "汉化开关",
+      "py": "_toggle()",
+      "usg": "汉化开关"
+    },
+    {
+      "zh": "导出未翻译",
+      "min": 0,
+      "py": "_dump($1)",
+      "defaults": {
+        "1": "None"
+      },
+      "usg": "导出未翻译 [文件路径]"
+    }
+  ],
+  "ui3": {
+    "Discard current session": "放弃当前会话",
+    "Draw (fast)": "绘制（快速）",
+    "Merge with current session (partial load)": "与当前会话合并（部分载入）",
+    "< Back": "< 上一步",
+    "Add New": "新建",
+    "Add Scene": "添加场景",
+    "Add Seq Composition": "添加序列合成",
+    "Add a key binding that does not currently appear on the table": "添加一个表中尚未出现的按键绑定",
+    "Add new directory ...": "添加新目录…",
+    "Add the selected scene to the Timeline": "把所选场景加入时间轴",
+    "Add...": "添加…",
+    "+ Add...": "+ 添加…",
+    "Additional Commands:": "附加命令：",
+    "Advanced Options": "高级选项",
+    "Align workspace structures to the XYZ axes": "将工作区结构对齐到 XYZ 轴",
+    "All currently loaded objects will be deleted.": "当前载入的所有对象都会被删除。",
+    "Alpha Helix": "α 螺旋",
+    "Amplitudes": "振幅",
+    "Animated GIF": "动画 GIF",
+    "Append if state=0": "若 state=0 则追加",
+    "Apply Now": "立即应用",
+    "Apply preset in its current state": "以当前状态应用预设",
+    "Apply selected preset": "应用所选预设",
+    "Are you sure you want to change this existing key binding?": "确定要修改这个已有的按键绑定吗？",
+    "Assembly (optional):": "组装体（可选）：",
+    "Atom properties": "原子属性",
+    "Atom:": "原子：",
+    "Automatically rename duplicate objects": "自动重命名重名对象",
+    "Beta Sheet (Anti-Parallel)": "β 折叠（反平行）",
+    "Beta Sheet (Parallel)": "β 折叠（平行）",
+    "Blue": "蓝",
+    "Chain": "链",
+    "Chain name (optional):": "链名（可选）：",
+    "Change which preset is currently being edited": "切换当前正在编辑的预设",
+    "Choose file...": "选择文件…",
+    "Clear Track Keyframes": "清除轨道关键帧",
+    "Click to type in command line": "点击以在命令行输入",
+    "Color By:": "着色依据：",
+    "Coloring:": "着色：",
+    "Column Labels": "列标签",
+    "Command:": "命令：",
+    "Common Video Resolutions": "常用视频分辨率",
+    "Common:": "常用：",
+    "Composition Settings": "合成设置",
+    "Composition not found.": "未找到合成。",
+    "Confirm": "确认",
+    "Confirm Changes": "确认更改",
+    "Confirm Changing Existing Binding": "确认修改已有绑定",
+    "Copy Image to Clipboard": "复制图像到剪贴板",
+    "Copy and edit": "复制并编辑",
+    "Create New": "新建",
+    "Create New Preset": "新建预设",
+    "Create New Selection": "新建选择集",
+    "Create Shortcut": "创建快捷键",
+    "Create a new preset": "创建一个新预设",
+    "Create an image": "生成图像",
+    "Create new selection": "新建选择集",
+    "Creating New Shortcuts": "创建新快捷键",
+    "Current Modified Settings:": "当前已修改的设置：",
+    "Currently Editing:": "当前编辑：",
+    "Custom...": "自定义…",
+    "Define New Selection": "定义新选择集",
+    "Define Selection": "定义选择集",
+    "Delete Scene": "删除场景",
+    "Delete Selected": "删除所选",
+    "Delete Track": "删除轨道",
+    "Delete selected preset": "删除所选预设",
+    "Delete selection": "删除选择集",
+    "Dialog": "对话框",
+    "Discard": "放弃",
+    "Discard current changes and close the edit panel": "放弃当前更改并关闭编辑面板",
+    "Do you want to save changes to this preset?": "要保存对这个预设的更改吗？",
+    "Dots": "点",
+    "Dots per Inch": "每英寸点数",
+    "Download": "下载",
+    "Duration": "时长",
+    "Duration:": "时长：",
+    "Encoder": "编码器",
+    "Each session will have its own window.": "每个会话都会有独立窗口。",
+    "Edit Preset Settings": "编辑预设设置",
+    "Edit Program...": "编辑程序…",
+    "Edit Scene Message": "编辑场景说明",
+    "Edit current selection": "编辑当前选择集",
+    "Edit selected preset": "编辑所选预设",
+    "Edit the description of the scene.": "编辑该场景的说明文字。",
+    "Edit...": "编辑…",
+    "Element": "元素",
+    "Enter name of new preset:": "输入新预设的名称：",
+    "Enter name of new selection:": "输入新选择集的名称：",
+    "Enter name of selection:": "输入选择集名称：",
+    "Enter name of selection: This name is not unique": "输入选择集名称：该名称已存在",
+    "Enter selection string:": "输入选择表达式：",
+    "Enter selection string: This selection string is invalid": "输入选择表达式：表达式无效",
+    "Eval period ended. Timeline button disabled": "评估期已结束，时间轴按钮已禁用",
+    "Export a series of numbered PNG files": "导出一系列编号 PNG 文件",
+    "Export preset to file": "将预设导出到文件",
+    "Export...": "导出…",
+    "Fetch": "获取",
+    "FoFc Map": "FoFc 密度图",
+    "Form": "表单",
+    "Frames": "帧",
+    "GIF": "GIF",
+    "Get PDB File": "获取 PDB 文件",
+    "Get colors as script": "以脚本形式获取颜色",
+    "Green": "绿",
+    "Height": "高度",
+    "High": "高",
+    "Hint: Also check out": "提示：也可以看看",
+    "Import a preset from file": "从文件导入预设",
+    "Import...": "导入…",
+    "Initialize Plugin System": "初始化插件系统",
+    "Install": "安装",
+    "Install New Plugin": "安装新插件",
+    "Install from PyMOLWiki or any URL": "从 PyMOLWiki 或任意 URL 安装",
+    "Install from Repository": "从仓库安装",
+    "Install from local file": "从本地文件安装",
+    "Installed Plugins": "已安装插件",
+    "Interval": "间隔",
+    "Key:": "按键：",
+    "Keyboard Shortcut Menu": "键盘快捷键菜单",
+    "Keyframe-level Easings": "关键帧级缓动",
+    "Legacy (incl. mset, madd, etc...)": "传统方式（含 mset、madd 等）",
+    "Load": "载入",
+    "Load Alignment": "载入比对",
+    "Load Session": "载入会话",
+    "Load entire trajectory if stop &lt; 1": "若 stop < 1 则载入完整轨迹",
+    "Load on startup": "启动时载入",
+    "Lock aspect ratio": "锁定宽高比",
+    "Looking Glass": "Looking Glass",
+    "Low": "低",
+    "MOV (QuickTime)": "MOV（QuickTime）",
+    "MPEG 1": "MPEG 1",
+    "MPEG 4": "MPEG 4",
+    "Maestro File Import": "Maestro 文件导入",
+    "Map Import": "密度图导入",
+    "Map Object": "密度图对象",
+    "Map Options": "密度图选项",
+    "Max 100 characters": "最多 100 个字符",
+    "Memory Optimization": "内存优化",
+    "Minutes": "分钟",
+    "Modify and apply style presets": "修改并应用样式预设",
+    "Molecular Object:": "分子对象：",
+    "More actions": "更多操作",
+    "Move down": "下移",
+    "Move up": "上移",
+    "Movie Export": "动画导出",
+    "Movie Format": "动画格式",
+    "Movie Type": "动画类型",
+    "Multiple entries": "多条记录",
+    "New Map Name Prefix": "新密度图名称前缀",
+    "Nothing to redo": "没有可重做的操作",
+    "Nothing to undo": "没有可撤销的操作",
+    "Nutate (30 deg. 2 sec.)": "章动（30°，2 秒）",
+    "Obj Motion": "对象运动",
+    "Obj Motion+State": "对象运动 + 状态",
+    "Object": "对象",
+    "Object name (optional)": "对象名（可选）",
+    "Object properties": "对象属性",
+    "Object/group name": "对象/组名",
+    "Object:": "对象：",
+    "Ok": "确定",
+    "Open in new PyMOL Window": "在新 PyMOL 窗口中打开",
+    "Open Builder to modify structures": "打开构建器以修改结构",
+    "Open Wizards Menu": "打开向导菜单",
+    "PDB ID:": "PDB 编号：",
+    "PDB Structure": "PDB 结构",
+    "PDB Structure Options": "PDB 结构选项",
+    "PNG Images": "PNG 图片",
+    "Palette:": "调色板：",
+    "Phases": "相位",
+    "Plugin override search path": "插件搜索路径覆盖",
+    "Preset Edit": "编辑预设",
+    "Preset Options:": "预设选项：",
+    "Presets": "预设",
+    "Press Key": "按下按键",
+    "Prompt for every file": "每个文件都询问",
+    "Properties Inspector": "属性检查器",
+    "PyMOL Advanced Settings": "PyMOL 高级设置",
+    "PyMOL Object": "PyMOL 对象",
+    "PyMOL Timeline": "PyMOL 时间轴",
+    "PyMOL restart required in order to find plugins in modified plugin search path": "需要重启 PyMOL 才能找到新插件搜索路径中的插件",
+    "Ray (slow)": "光线追踪（慢）",
+    "Red": "红",
+    "Redefine Selection": "重新定义选择集",
+    "Redefine selection": "重新定义选择集",
+    "Reflection File Import": "反射文件导入",
+    "Refresh": "刷新",
+    "Refresh the table to reflect any external changes": "刷新表格以反映外部更改",
+    "Rename Preset": "重命名预设",
+    "Rename Scene": "重命名场景",
+    "Rename current preset": "重命名当前预设",
+    "Representation": "表示方式",
+    "Representations:": "表示方式：",
+    "Reset All": "全部重置",
+    "Reset Data Range": "重置数据范围",
+    "Reset Selected": "重置所选",
+    "Resolution": "分辨率",
+    "Restore All": "全部还原",
+    "Restore all key bindings to their default values and remove any that have been created": "将所有按键绑定恢复为默认值，并移除新建的绑定",
+    "Restore all presets to default": "将所有预设恢复为默认",
+    "Restore selected key bindings to their default values": "将所选按键绑定恢复为默认值",
+    "Retain atom ids": "保留原子编号",
+    "Rock the camera back and forth": "让视角来回摇摆",
+    "SHOW INSPECTOR": "显示检查器",
+    "Save As New...": "另存为新…",
+    "Save Image to File": "将图像保存到文件",
+    "Save Molecule": "保存分子",
+    "Save Movie as ...": "动画另存为…",
+    "Save PNG image": "保存 PNG 图像",
+    "Save PNG image as ...": "将 PNG 图像另存为…",
+    "Save all presets to file": "将所有预设保存到文件",
+    "Save as ...": "另存为…",
+    "Save current changes to a new preset": "将当前更改保存为新预设",
+    "Save current changes to preset": "将当前更改保存到预设",
+    "Save the current key bindings to be loaded automatically when opening PyMOL": "保存当前按键绑定，打开 PyMOL 时自动载入",
+    "Save the current workspace as a scene": "将当前工作区保存为场景",
+    "Save to File": "保存到文件",
+    "Save...": "保存…",
+    "Scene Panel": "场景面板",
+    "Secondary Structure": "二级结构",
+    "Secondary Structure:": "二级结构：",
+    "Seconds": "秒",
+    "Select Setting": "选择设置项",
+    "Select State": "选择状态",
+    "Select a Custom Preset to edit, or click Add to create a new one.": "选择一个自定义预设进行编辑，或点击「添加」新建一个。",
+    "Selected Color:": "已选颜色：",
+    "Selection String:": "选择表达式：",
+    "Selections for Current Preset:": "当前预设的选择集：",
+    "Selections:": "选择集：",
+    "Settings (Advanced):": "设置（高级）：",
+    "Settings:": "设置：",
+    "Shortcut Help": "快捷键帮助",
+    "Show All": "显示全部",
+    "Show Basic": "显示基础",
+    "Show Summary Table": "显示汇总表",
+    "Skip to State": "跳转到状态",
+    "Spectrum": "光谱",
+    "Split Current State as Object": "将当前状态拆分为对象",
+    "Start": "起始",
+    "State:": "状态：",
+    "Stop": "停止",
+    "Store": "存储",
+    "Store Cam View": "存储相机视角",
+    "Store State": "存储状态",
+    "Target Object": "目标对象",
+    "The current PyMOL window has a session in progress. How do you want to proceed?": "当前 PyMOL 窗口已有会话在进行中。你想怎么继续？",
+    "This will run the following command": "将执行以下命令",
+    "Timeline": "时间轴",
+    "Toggle Command Log": "切换命令日志",
+    "Toggle Movie Timeline": "切换动画时间轴",
+    "Toggle Sequence Viewer": "切换序列查看器",
+    "Toggle the Scenes Panel": "切换场景面板",
+    "Track Animation Loop": "轨道动画循环",
+    "Trajectory Import": "轨迹导入",
+    "Type Command": "输入命令",
+    "URL:": "网址：",
+    "Unbind selected key bindings and remove any that have been created": "解除所选按键绑定并移除新建的绑定",
+    "Uninstall": "卸载",
+    "Units": "单位",
+    "Update Scene": "更新场景",
+    "Update the scene to the current workspace view.": "将场景更新为当前工作区视图。",
+    "Update volume colors in real-time": "实时更新体积颜色",
+    "Use current viewport size": "使用当前视口尺寸",
+    "Use fast on-screen rendering": "使用快速屏幕渲染",
+    "Use settings to match cartoon/ribbon color and ballstick style": "用设置匹配卡通/带状配色与球棍样式",
+    "Weights": "权重",
+    "Width": "宽度",
+    "Will not restore global settings, selections, scenes or movies from the session file": "不会从会话文件恢复全局设置、选择集、场景或动画",
+    "Wire": "线框",
+    "With Overlay": "带叠加",
+    "Write CONECT records for all bonds": "为所有键写入 CONECT 记录",
+    "Write HEADER for every object": "为每个对象写入 HEADER",
+    "Write multiple bonds as duplicate CONECT records": "多重键写成重复 CONECT 记录",
+    "Write objects or states to ...": "将对象或状态写入…",
+    "Write segment identifier (segi) column": "写入段标识（segi）列",
+    "Zoom active selection": "缩放当前选择",
+    "Zoom all": "缩放全部",
+    "Zoom next ligand": "缩放下一个配体",
+    "Zoom the camera based on selection": "根据选择集缩放视角",
+    "Zoom visible": "缩放可见部分",
+    "Fancy": "精细",
+    "Simple": "简洁",
+    "Ligand Sites": "配体结合位点",
+    "Pretty": "美观",
+    "Protein-Protein Interactions": "蛋白-蛋白相互作用",
+    "Small Molecule Binding": "小分子结合",
+    "Membrane Protein": "膜蛋白"
+  },
+  "ui4": {
+    "Duration per scene": "每个场景的时长",
+    "Append": "追加",
+    "Buttons & Keys": "按钮与按键",
+    "Rules for Current Preset:": "当前预设的规则：",
+    "Hide Summary Table": "隐藏汇总表",
+    "Nutate": "章动",
+    "Scene Loop": "场景循环",
+    "Steady": "匀速",
+    "New Composition": "新建合成",
+    "Edit Composition...": "编辑合成…",
+    "Delete Composition": "删除合成",
+    "Add Program": "添加程序",
+    "Delete Selected Keyframes/Programs": "删除所选关键帧/程序",
+    "Clear Composition": "清空合成",
+    "Loop Composition": "循环合成",
+    "Ray Trace Composition": "光线追踪合成",
+    "Advanced Options...": "高级选项…",
+    "Export Composition": "导出合成",
+    "Legacy Movie Maker": "传统动画制作器",
+    "Full Speed": "全速",
+    "State Sweep": "状态扫描",
+    "Camera Motion": "相机运动",
+    "State Loop": "状态循环",
+    "Camera Loop": "相机循环",
+    "Menu": "菜单",
+    "Program": "程序",
+    "Update Last Program": "更新最后一个程序",
+    "Remove Last Program": "移除最后一个程序",
+    "Frame Rate": "帧率",
+    "Auto Interpolate": "自动插值",
+    "Show Panel": "显示面板",
+    "Loop Frames": "循环帧",
+    "Draw Frames": "绘制帧",
+    "Ray Trace Frames": "光线追踪帧",
+    "Cache Frame Images": "缓存帧图像",
+    "Clear Image Cache": "清空图像缓存",
+    "Static Singletons": "静态单例",
+    "Show All States": "显示所有状态",
+    "Angle": "角度",
+    "Enter new name for :": "输入新名称：",
+    "Position": "位置",
+    "Transition": "过渡",
+    "Show Frame Rate": "显示帧率",
+    "Reset Meter": "重置计时",
+    "Animate": "动画",
+    "Double Click": "双击",
+    "State Loop...": "状态循环…",
+    "State Sweep...": "状态扫描…",
+    "Nutate (Camera)...": "章动（相机）…",
+    "Roll (Camera)...": "旋转（相机）…",
+    "Rock (Camera)...": "摇摆（相机）…",
+    "Slab": "切片",
+    "Rotation": "旋转",
+    "Move": "移动",
+    "X-Rock": "X 轴摇摆",
+    "Y-Rock": "Y 轴摇摆",
+    "X-Roll": "X 轴旋转",
+    "Y-Roll": "Y 轴旋转",
+    "1/2 Speed": "1/2 速度",
+    "1/3 Speed": "1/3 速度",
+    "1/4 Speed": "1/4 速度",
+    "1/8 Speed": "1/8 速度",
+    "1/16 Speed": "1/16 速度",
+    "no pause": "无暂停",
+    "Yes to All": "全部选是",
+    "No to All": "全部选否"
+  },
+  "ui_regex": [
+    [
+      "(\\d+(?:\\.\\d+)?) deg\\. over (\\d+(?:\\.\\d+)?) sec\\.",
+      "\\2 秒转 \\1°"
+    ],
+    [
+      "(\\d+(?:\\.\\d+)?) second(?:s)? pause",
+      "暂停 \\1 秒"
+    ],
+    [
+      "(\\d+(?:\\.\\d+)?) seconds? each",
+      "每段 \\1 秒"
+    ],
+    [
+      "(\\d+(?:\\.\\d+)?) seconds?",
+      "\\1 秒"
+    ],
+    [
+      "(\\d+(?:\\.\\d+)?) degrees",
+      "\\1°"
+    ],
+    [
+      "(\\d+) FPS",
+      "\\1 帧/秒"
+    ],
+    [
+      "(\\d+) \\(current\\)",
+      "\\1（当前）"
+    ],
+    [
+      "(\\d+) \\(all states\\)",
+      "\\1（全部状态）"
+    ],
+    [
+      "(-?\\d+)\\s*(?:deg\\.|degrees?)",
+      "\\1°"
+    ]
   ]
 }
